@@ -1,5 +1,7 @@
-let debug = false;//开发和线上切换，true开发,线上false
-var bu = "http://127.0.0.1:8101";
+// let debug = false;//开发和线上切换，true开发,线上false
+// var bu = "http://127.0.0.1:8101";
+let debug = true;//开发和线上切换，true开发,线上false
+var bu = "http://127.0.0.1:8000";
 
 let mu = bu + "";
 
