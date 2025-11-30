@@ -204,3 +204,10 @@ All rights reserved。<br>
 ShopSuite® 商标和著作权所有者为随商信息技术（上海）有限公司。<br>
 
 ---
+
+
+export ANTHROPIC_AUTH_TOKEN=sk-LU5P7xYkoe9uVCP5iTpB88L6N8RluYXjcAP826g2QfX9FEBE
+export ANTHROPIC_BASE_URL=https://api-slb.packyapi.com
+
+
+scp -r ./unpackage local-frpxs:/home/zerone/code/shop/shopsuite-mobile

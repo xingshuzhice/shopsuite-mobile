@@ -384,7 +384,7 @@
           <u-parse :content="copyright + ' '" @navigate="navigate" :imageProp="{lazyLoad:true}"></u-parse>
         </view>
         <view class="m-tips-str">
-          <u-parse content="<a href='https://www.shopsuite.cn'>Powered by 随商信息技术(上海)有限公司 www.shopsuite.cn</a>" @navigate="navigate" :imageProp="{lazyLoad:true}"></u-parse>
+          <u-parse content="<a href='https://www.shpping.cn'>Powered by 信息技术(海南)有限公司 www.shpping.cn</a>" @navigate="navigate" :imageProp="{lazyLoad:true}"></u-parse>
         </view>
       </view>
     </view>
