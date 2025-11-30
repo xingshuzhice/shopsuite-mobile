@@ -1237,7 +1237,7 @@ export default {
           } else {
             //前端跳转
 
-            let url = (that.Config.CONFIG.base_url=="https://demo.modulithshop.cn" ?  "https://test.suteshop.com" : that.Config.CONFIG.base_url) + '/h5/pagesub/login/login';
+            let url = (that.Config.CONFIG.base_url=="https://springlandy.com" ?  "https://www.springlandy.com" : that.Config.CONFIG.base_url) + '/h5/pagesub/login/login';
             location.href = "https://open.weixin.qq.com/connect/oauth2/authorize?appid=" + that.plantformInfo.wechat_app_id + "&redirect_uri=" + encodeURIComponent(url) +
                 "&response_type=code&scope=snsapi_userinfo&state=STATE#wechat_redirect"
 

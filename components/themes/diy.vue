@@ -1,6 +1,6 @@
 <template name="diy">
   <view v-if="loadPageFlag"
-        :style="{background:(BgConfig.BackgroundObj.type==1?BgConfig.BackgroundObj.bgColor:('url('+BgConfig.BackgroundObj.path+') no-repeat '+ BgConfig.BackgroundObj.pathColor)), backgroundSize:'100% auto', paddingTop:paddingTop}">
+        :style="{background:(BgConfig.BackgroundObj.type==1?BgConfig.BackgroundObj.bgColor:('url('+handleBgPath(BgConfig.BackgroundObj.path)+') no-repeat '+ BgConfig.BackgroundObj.pathColor)), backgroundSize:'100% auto', paddingTop:paddingTop}">
 
     <view v-for="(item, i) in PageContent" class="dropItem" :key="i" :style="{
                         clear: (item.eltmType==1 || item.eltmType==3) ? 'none' : 'both',
@@ -16,7 +16,7 @@
             :data-MinAppUrl="(item.eltm1.data.MinAppUrl || '')" @click="tplGoToPage" v-if="item.eltmType==1"
             :class="{boxFlexItem1:item.flexNum==1,boxFlexItem2:item.flexNum==2,boxFlexItem3:item.flexNum==3,boxFlexItem4:item.flexNum==4,boxFlexItem5:item.flexNum==5,ms:1==1,s1:item.eltm1.layout==1,s2h:item.eltm1.layout==2,s2v:item.eltm1.layout==3,s4h:item.eltm1.layout==4,s4v:item.eltm1.layout==5,s8h:item.eltm1.layout==6,s8v:item.eltm1.layout==7,s16:item.eltm1.layout==8,s250h:item.eltm1.layout==9,fl:item.eltm1.align==1,fr:item.eltm1.align==2,borderStyle:item.eltm1.border}"
             :style="{width:item.eltm1.width+'rpx',height:item.eltm1.height+'rpx',paddingTop:item.eltm1.paddingTop+'px',  paddingRight:item.eltm1.paddingRight+'px', paddingBottom:item.eltm1.paddingBottom+'px', paddingLeft:item.eltm1.paddingLeft+'px', backgroundColor:item.bgColor}">
-        <image lazy-load mode="scaleToFill" :src="(item.eltm1.data.path)"></image>
+        <image lazy-load mode="scaleToFill" :src="handleImagePath(item.eltm1.data.path)"></image>
       </view>
       <!--第一个模板-->
       <!--第二个模板-->
@@ -44,7 +44,7 @@
                     @click="tplGoToPage">
                 <image lazy-load mode="heightFix"
                        :style="{width:(item.eltm3.width*2)+'rpx', height:(item.eltm3.height*2)+'rpx', borderRadius: item.eltm3.borderRadius+ 'px'}"
-                       :src="(sitem.path)"></image>
+                       :src="handleImagePath(sitem.path)"></image>
               </view>
             </swiper-item>
           </swiper>
@@ -65,12 +65,12 @@
                 :data-appurl="(items.AppUrl)"
                 :data-MinAppUrl="(item.MinAppUrl || '')" @click="tplGoToPage">
             <view class="m_pinfo">
-              <view class="pimg" v-if="item.eltm4.listTyle!=5">
+              <view class="pimg" v-if="item.eltm4.listTyle==5">
                 <image lazy-load mode="widthFix" style="width:100%;height:100%"
-                       :src="($.img(items.path, 360,  360))"></image>
+                       :src="($.img(handleImagePath(items.path), 360,  360))"></image>
               </view>
               <view class="pimg" v-else>
-                <image lazy-load mode="heightFix" :src="($.img(items.path, 360,  360))"></image>
+                <image lazy-load mode="heightFix" :src="($.img(handleImagePath(items.path), 360,  360))"></image>
               </view>
 
               <view class="pinfo">
@@ -130,7 +130,7 @@
       <!--第六个模板-->
       <block v-if="item.eltmType==6">
         <view v-if="item.eltm6.isSwiper" class="card-view"
-              :style="{background:'url('+pathBg+') no-repeat', borderTopRightRadius: (item.borderTopRightRadius||0) + 'px', borderBottomLeftRadius: (item.borderBottomLeftRadius||0) + 'px', borderBottomRightRadius: (item.borderBottomRightRadius||0) + 'px'}">
+              :style="{background:'url('+handleImagePath(pathBg)+') no-repeat', borderTopRightRadius: (item.borderTopRightRadius||0) + 'px', borderBottomLeftRadius: (item.borderBottomLeftRadius||0) + 'px', borderBottomRightRadius: (item.borderBottomRightRadius||0) + 'px'}">
           <swiper class="card-swiper round-dot" previous-margin="288rpx" next-margin="288rpx"
                   :indicator-dots="false" :circular="true" :autoplay="true" interval="5000" duration="500"
                   :data-index="i"
@@ -142,7 +142,7 @@
                     :data-keyword="(items.keyWord || '')" :data-appid="(items.AppId || '')"
                     :data-appurl="(items.AppUrl)" :data-MinAppUrl="(item.MinAppUrl || '')"
                     @click="tplGoToPage">
-                <image :src="items.path" mode="aspectFill" style="width: 180rpx;height:100%;"></image>
+                <image :src="handleImagePath(items.path)" mode="aspectFill" style="width: 180rpx;height:100%;"></image>
               </view>
             </swiper-item>
           </swiper>
@@ -158,7 +158,7 @@
                   class="boxFlexItem1"
                   :style="{paddingTop:(item.eltm6.paddingTop)+'px',paddingBottom:(item.eltm6.paddingBottom)+'px',paddingLeft:(item.eltm6.paddingLeft)+'px',paddingRight:(item.eltm6.paddingRight)+'px',fontSize:(item.eltm6.fontSize)+'px',color:(item.eltm6.fontColor)}">
               <view v-if="(item.eltm6.type==1)">{{ items.name }}</view>
-              <image lazy-load mode="widthFix" v-if="(item.eltm6.type==0)" :src="(items.path)" class="img"
+              <image lazy-load mode="widthFix" v-if="(item.eltm6.type==0)" :src="handleImagePath(items.path)" class="img"
                      :style="{width:(items.flexNum>1?(items.flexNum+'px'):((w - item.eltm6.paddingLeft - item.eltm6.paddingRight) + 'px')), width:'100%',height:(item.eltm6.height)+'px'}">
               </image>
             </view>
@@ -184,7 +184,7 @@
               :data-appid="(items.AppId || '')" :data-appurl="(items.AppUrl)" :data-MinAppUrl="(item.MinAppUrl || '')"
               @click="tplGoToPage">
           <view class="boxGridIcon">
-            <image lazy-load :src="(items.path)"></image>
+            <image lazy-load :src="handleImagePath(items.path)"></image>
           </view>
           <label class="boxGridLabel">{{ items.name }}</label>
         </view>
@@ -204,7 +204,7 @@
                     :data-appid="(items.AppId || '')" :data-appurl="(items.AppUrl)"
                     :data-MinAppUrl="(item.MinAppUrl || '')" @click="tplGoToPage">
                 <view class="boxGridIcon">
-                  <image lazy-load :src="(items.path)"></image>
+                  <image lazy-load :src="handleImagePath(items.path)"></image>
                 </view>
                 <label class="boxGridLabel">{{ items.name }}</label>
               </view>
@@ -275,7 +275,7 @@
             :style="{'background-color':(item.bgColor), borderTopLeftRadius: (item.borderTopLeftRadius||0) + 'px', borderTopRightRadius: (item.borderTopRightRadius||0) + 'px', borderBottomLeftRadius: (item.borderBottomLeftRadius||0) + 'px', borderBottomRightRadius: (item.borderBottomRightRadius||0) + 'px', overflow: 'hidden','padding-top':(item.eltm12.paddingTop)+'px','padding-bottom':(item.eltm12.paddingBottom)+'px','padding-left':(item.eltm12.paddingLeft)+'px','padding-right':(item.eltm12.paddingRight)+'px'}">
 
         <!-- #ifdef H5 -->
-        <video :poster="item.eltm12.poster" :src="(item.eltm12.src)" :controls="(item.eltm12.controls)"
+        <video :poster="handleImagePath(item.eltm12.poster)" :src="(item.eltm12.src)" :controls="(item.eltm12.controls)"
                :loop="(item.eltm12.loop)"
                :style="{width:(item.eltm12.width*2)+'rpx',height:(item.eltm12.height*2)+'rpx', 'background-color':(item.bgColor)}"
                objectFit="fill">
@@ -283,7 +283,7 @@
         <!-- #endif -->
 
         <!-- #ifndef H5 -->
-        <video :poster="item.eltm12.poster" :src="(item.eltm12.src)" :controls="(item.eltm12.controls)"
+        <video :poster="handleImagePath(item.eltm12.poster)" :src="(item.eltm12.src)" :controls="(item.eltm12.controls)"
                :autoplay="(item.eltm12.autoplay)" :loop="(item.eltm12.loop)"
                :style="{width:(item.eltm12.width*2)+'rpx',height:(item.eltm12.height*2)+'rpx', 'background-color':(item.bgColor)}"
                objectFit="fill" v-if="!hideDiy">
@@ -384,7 +384,7 @@
             </label>
               <view class='upload-view'>
                 <view v-for="(info, idx) in items.data" :key="idx" class='upload-img-item'>
-                  <image mode="aspectFit" :src='info'></image>
+                  <image mode="aspectFit" :src='handleImagePath(info)'></image>
                   <view class='del-upload-img' :data-id="items.id" :data-index='idx'
                         @click.stop='delUploadImg'><label class='iconfont icon-delete'></label></view>
                 </view>
@@ -488,7 +488,7 @@
             </label>
               <view class='upload-view'>
                 <view v-for="(info, idx) in items.data" :key="idx" class='upload-img-item'>
-                  <image mode="aspectFit" :src='info'></image>
+                  <image mode="aspectFit" :src='handleImagePath(info)'></image>
                   <view class='del-upload-img' :data-id="items.id" :data-index='idx'
                         @click.stop='delUploadImg'><label class='iconfont icon-delete'></label></view>
                 </view>
@@ -513,7 +513,7 @@
             :style="{'background-color':item.bgColor, borderTopLeftRadius: (item.borderTopLeftRadius||0) + 'px', borderTopRightRadius: (item.borderTopRightRadius||0) + 'px', borderBottomLeftRadius: (item.borderBottomLeftRadius||0) + 'px', borderBottomRightRadius: (item.borderBottomRightRadius||0) + 'px', overflow: 'hidden','padding-top':item.eltm14.paddingTop*2 + 'rpx', 'padding-bottom':item.eltm14.paddingBottom*2 + 'rpx',clear: 'both'}">
         <view class="notice-icon ">
           <image
-              :src="item.eltm14.image?item.eltm14.image:'https://static.shopsuite.cn/xcxfile/appicon/notice/Notice1.png'"></image>
+              :src="item.eltm14.image?handleImagePath(item.eltm14.image):'https://static.shopsuite.cn/xcxfile/appicon/notice/Notice1.png'"></image>
         </view>
         <swiper autoplay :vertical="item.eltm14.scrollDir==0?true:false" circular class="notice-content">
           <swiper-item v-for="(items, idx) in item.eltm14.data" :key="idx" :data-id="items.did"
@@ -528,7 +528,7 @@
       </view>
       <view class="head-title" v-if="item.eltmType==15"
             :style="{backgroundColor:item.bgColor, borderTopLeftRadius: (item.borderTopLeftRadius||0) + 'px', borderTopRightRadius: (item.borderTopRightRadius||0) + 'px', borderBottomLeftRadius: (item.borderBottomLeftRadius||0) + 'px', borderBottomRightRadius: (item.borderBottomRightRadius||0) + 'px', overflow: 'hidden',marginTop:item.eltm15.margin_top*2+'rpx',marginBottom:item.eltm15.margin_bottom*2+'rpx',clear: 'both'}">
-        <image v-if="item.eltm15.isIcon" :src="item.eltm15.icon" mode="aspectFit"></image>
+        <image v-if="item.eltm15.isIcon" :src="handleImagePath(item.eltm15.icon)" mode="aspectFit"></image>
         <view class="title-label" :style="{color:item.eltm15.titleColor}">{{ item.eltm15.title }}</view>
         <diy-countdown v-if="item.eltm15.isCountdown" :class="'countdown-box time' + item.eltm15.cssType"
                        :startTime="item.eltm15.startTime" :endTime="item.eltm15.endTime"
@@ -552,7 +552,7 @@
                          :url="'/pagesub/product/detail?id='+items.did"
                          class="activity-item" :data-Mid="items.mid || ''">
                 <view class="activity-img">
-                  <image :src="items.path"/>
+                  <image :src="handleImagePath(items.path)"/>
                   <view class="activity-countdown" v-if="item.eltm16.isCountdown"
                         :style="{backgroundColor:item.eltm16.countdownBgColor,color:item.eltm16.countdownFontColor}">
                     <diy-countdown :startTime="items.StartTimeStr"
@@ -587,7 +587,7 @@
               <button v-else class="activity-item" :data-pid="items.did" :data-Mid="items.mid || ''"
                       @click.stop='goCutprice'>
                 <view class="activity-img">
-                  <image :src="items.path"/>
+                  <image :src="handleImagePath(items.path)"/>
                   <view class="activity-countdown" v-if="item.eltm16.isCountdown"
                         :style="{backgroundColor:item.eltm16.countdownBgColor,color:item.eltm16.countdownFontColor}">
                     <diy-countdown :startTime="items.StartTimeStr"
@@ -622,7 +622,7 @@
                        :url="'/pagesub/product/detail?id='+items.did"
                        class="activity-item" :data-Mid="items.mid || ''">
               <view class="activity-img">
-                <image :src="items.path"/>
+                <image :src="handleImagePath(items.path)"/>
                 <view class="activity-countdown" v-if="item.eltm16.isCountdown"
                       :style="{backgroundColor:item.eltm16.countdownBgColor,color:item.eltm16.countdownFontColor}">
                   <diy-countdown :startTime="items.StartTimeStr" :endTime="items.EndTimeStr"
@@ -654,7 +654,7 @@
             <button v-else class="activity-item" :data-pid="items.did" :data-Mid="items.mid || ''"
                     @click.stop='goCutprice'>
               <view class="activity-img">
-                <image :src="items.path"/>
+                <image :src="handleImagePath(items.path)"/>
                 <view class="activity-countdown" v-if="item.eltm16.isCountdown"
                       :style="{backgroundColor:item.eltm16.countdownBgColor,color:item.eltm16.countdownFontColor}">
                   <diy-countdown :startTime="items.StartTimeStr" :endTime="items.EndTimeStr"
@@ -687,7 +687,7 @@
                        :url="'/pagesub/product/detail?id='+items.did"
                        class="activity-item" :data-Mid="items.mid || ''">
               <view class="activity-img">
-                <image :src="items.path"/>
+                <image :src="handleImagePath(items.path)"/>
                 <view class="activity-countdown" v-if="item.eltm16.isCountdown"
                       :style="{backgroundColor:item.eltm16.countdownBgColor,color:item.eltm16.countdownFontColor}">
                   <diy-countdown :startTime="items.StartTimeStr" :endTime="items.EndTimeStr"
@@ -727,7 +727,7 @@
             <button v-else class="activity-item" :data-pid="items.did" :data-Mid="items.mid || ''"
                     @click.stop='goCutprice'>
               <view class="activity-img">
-                <image :src="items.path"/>
+                <image :src="handleImagePath(items.path)"/>
                 <view class="activity-countdown" v-if="item.eltm16.isCountdown"
                       :style="{backgroundColor:item.eltm16.countdownBgColor,color:item.eltm16.countdownFontColor}">
                   <diy-countdown :startTime="items.StartTimeStr" :endTime="items.EndTimeStr"
@@ -784,7 +784,7 @@
                     :data-keyword="items.keyWord  || ''"
                     :data-appid="items.AppId  || ''" :data-appurl="items.AppUrl"
                     :data-MinAppUrl="item.MinAppUrl  || ''" @tap="tplGoToPage" style="margin:0">
-              <image :src="items.path"></image>
+              <image :src="handleImagePath(items.path)"></image>
             </button>
           </view>
         </scroll-view>
@@ -1049,6 +1049,39 @@ export default {
   },
   methods: {
     ...mapMutations(['login', 'logout', 'getPlantformInfo', 'forceUserInfo', 'getUserInfo', 'showCartNum']),
+
+    // 处理图片路径，确保在不同访问方式下都能正确显示
+    handleImagePath(imagePath) {
+      if (!imagePath) return '';
+
+      // 如果已经是完整的URL（包含协议），直接返回
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+      }
+
+      // 如果是相对路径，需要添加基础URL
+      if (imagePath.startsWith('/')) {
+        // #ifdef H5
+        // H5环境下，如果是在localhost:8080/h5/访问，使用相对路径
+        // 其他情况下需要补充完整的基础URL
+        const isLocalhost = window.location.hostname === 'localhost' && window.location.port === '8080';
+        if (isLocalhost && window.location.pathname.includes('/h5/')) {
+          return imagePath;
+        }
+        // #endif
+
+        // 其他情况补充完整的基础URL
+        return this.Config.SiteUrl + imagePath;
+      }
+
+      // 其他情况直接返回
+      return imagePath;
+    },
+
+    // 处理背景图片路径
+    handleBgPath(bgPath) {
+      return this.handleImagePath(bgPath);
+    },
     cardSwiper(e) {
       this.cardCur = e.detail.current
       var index = e.currentTarget.dataset.index

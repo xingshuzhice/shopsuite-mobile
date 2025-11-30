@@ -1,13 +1,15 @@
 // let debug = false;//开发和线上切换，true开发,线上false
 // var bu = "http://127.0.0.1:8101";
-let debug = true;//开发和线上切换，true开发,线上false
+let debug = false;//开发和线上切换，true 开发,线上 false
 // var bu = "http://127.0.0.1:8000";
 var bu = "http://192.168.0.38:18000";
+// var bu = "https://springlandy.com";
 
 let mu = bu + "";
 
 if (!debug){
-	bu = "https://demo.modulithshop.cn";
+	// bu = "https://demo.modulithshop.cn";
+	bu = "https://springlandy.com";
 	mu = bu + "";
 }
 
