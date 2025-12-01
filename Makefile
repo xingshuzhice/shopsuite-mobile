@@ -43,4 +43,4 @@ HELP_FUN = \
 #  "deploy": "scp -r ./unpackage/dist/build/web ali-shop:/var/www/shopsuite-h5",
 
 deploy: ##@other Deploy shopsuite-h5 to production server
-	scp -r ./unpackage/dist/build/web ali-shop:/var/www/shopsuite-h5
+	scp -r ./unpackage/dist/build/web/* ali-shop:/var/www/shopsuite-h5
